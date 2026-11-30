@@ -1,0 +1,1625 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07111f">
+<title>Lirical Training</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#060a12;
+ --panel:#0d1727;
+ --panel2:#101e32;
+ --blue:#00bfff;
+ --cyan:#54eaff;
+ --purple:#8c65ff;
+ --text:#edf7ff;
+ --muted:#8ea6bf;
+ --border:rgba(0,191,255,.22);
+ --green:#44ffb0;
+ --red:#ff5879;
+}
+body{
+ margin:0;
+ padding:0 0 110px;
+ background:radial-gradient(circle at top,#10203b 0,#060a12 45%);
+ color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ min-height:100vh;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{
+ padding:22px 15px 16px;
+ text-align:center;
+ background:linear-gradient(180deg,#0c1d34,transparent);
+}
+.logo{
+ font-weight:900;
+ font-size:28px;
+ letter-spacing:3px;
+ color:white;
+ text-shadow:0 0 12px var(--blue),0 0 30px #007aff;
+}
+.logo span{color:var(--cyan)}
+.subtitle{
+ color:var(--muted);
+ font-size:11px;
+ letter-spacing:4px;
+ margin-top:7px;
+}
+.container{max-width:850px;margin:auto;padding:12px}
+.nav{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ margin:12px 0 18px;
+}
+.nav button{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:12px;
+ color:var(--muted);
+ padding:12px 6px;
+ font-size:12px;
+ font-weight:bold;
+}
+.nav button.active{
+ background:#102b48;
+ border-color:var(--cyan);
+ color:white;
+ box-shadow:0 0 12px #00bfff30;
+}
+.card{
+ background:linear-gradient(145deg,#101c2d,#09111e);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:16px;
+ margin-bottom:14px;
+ box-shadow:0 0 20px #00bfff08;
+}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:16px;margin:0 0 12px}
+p{line-height:1.5;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}
+.section-title{
+ font-weight:900;
+ color:var(--cyan);
+ letter-spacing:1px;
+ font-size:12px;
+ margin-bottom:12px;
+}
+button.primary{
+ border:0;
+ background:linear-gradient(110deg,#007cff,#00cfff);
+ color:white;
+ font-weight:bold;
+ border-radius:12px;
+ padding:13px 16px;
+ box-shadow:0 0 15px #00bfff22;
+}
+button.secondary{
+ background:#13243a;
+ border:1px solid var(--border);
+ color:var(--text);
+ border-radius:11px;
+ padding:11px 13px;
+}
+button.danger{
+ background:#391625;
+ border:1px solid #ff587955;
+ color:#ff9bb0;
+ border-radius:11px;
+ padding:10px;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ background:#07111e;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:11px;
+ outline:none;
+ margin:5px 0 10px;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 8px #00bfff22;
+}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1;min-width:100px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.bigword{
+ font-size:35px;
+ font-weight:900;
+ text-align:center;
+ padding:25px 8px;
+ color:white;
+ text-shadow:0 0 20px var(--blue);
+ overflow-wrap:anywhere;
+}
+.result{
+ padding:13px;
+ background:#071321;
+ border:1px solid #17344e;
+ border-radius:12px;
+ margin-top:8px;
+}
+.tag{
+ display:inline-block;
+ background:#102944;
+ color:var(--cyan);
+ border:1px solid var(--border);
+ padding:5px 9px;
+ border-radius:30px;
+ font-size:11px;
+ margin:3px;
+}
+.stat{
+ background:#0b1a2b;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:15px 5px;
+ text-align:center;
+}
+.stat b{font-size:23px;color:var(--cyan);display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.timer{
+ font-size:50px;
+ font-weight:900;
+ text-align:center;
+ text-shadow:0 0 15px var(--blue);
+ margin:14px 0;
+}
+.beat-box{
+ background:linear-gradient(120deg,#0c1b30,#07111e);
+ border:1px solid #00bfff55;
+ border-radius:14px;
+ padding:13px;
+ margin:12px 0;
+}
+.beat-title{
+ font-size:13px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+.beat-sub{font-size:11px;color:var(--muted);margin-top:5px}
+.beat-controls{display:flex;gap:7px;margin-top:10px;align-items:center}
+.beat-controls button{min-width:45px}
+.beat-controls input[type=range]{padding:0;margin:0}
+.beat-choose{
+ width:100%;
+ background:#081a2b;
+ border:1px dashed #00bfff88;
+ color:var(--cyan);
+ border-radius:12px;
+ padding:12px;
+ font-weight:bold;
+}
+.beat-item{
+ display:flex;
+ align-items:center;
+ gap:9px;
+ padding:12px;
+ background:#0b1726;
+ border:1px solid var(--border);
+ border-radius:12px;
+ margin:8px 0;
+}
+.beat-item .info{flex:1;min-width:0}
+.beat-item .info div{overflow-wrap:anywhere}
+.beat-item button{padding:9px}
+.modal{
+ position:fixed;
+ inset:0;
+ background:#000c;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ z-index:100;
+ padding:14px;
+}
+.modal.open{display:flex}
+.modal-content{
+ background:#0b1727;
+ border:1px solid var(--cyan);
+ box-shadow:0 0 30px #00bfff30;
+ border-radius:18px;
+ width:100%;
+ max-width:550px;
+ max-height:85vh;
+ overflow:auto;
+ padding:17px;
+}
+.close{
+ float:right;
+ background:#17283b;
+ border:0;
+ color:white;
+ border-radius:8px;
+ padding:7px 12px;
+}
+.challenge{
+ font-size:18px;
+ font-weight:bold;
+ text-align:center;
+ line-height:1.5;
+ padding:20px;
+ background:#0a1b2c;
+ border-radius:14px;
+}
+.history-item{
+ padding:10px;
+ border-bottom:1px solid #153047;
+ font-size:13px;
+ color:var(--muted);
+}
+#toast{
+ position:fixed;
+ top:15px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#12304b;
+ border:1px solid var(--cyan);
+ color:white;
+ padding:12px 17px;
+ border-radius:12px;
+ display:none;
+ z-index:300;
+ max-width:90%;
+ text-align:center;
+}
+.player-dock{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:linear-gradient(180deg,#0b1929,#03070c);
+ border-top:1px solid #00bfff66;
+ padding:10px 12px;
+ z-index:50;
+ box-shadow:0 -5px 20px #00bfff12;
+}
+.dock-inner{max-width:850px;margin:auto}
+.dock-top{display:flex;align-items:center;gap:10px}
+.dock-name{flex:1;min-width:0}
+.dock-name div{
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ font-size:12px;
+ font-weight:bold;
+}
+.dock-name small{color:var(--muted)}
+.dock-controls{display:flex;gap:7px}
+.dock-controls button{
+ background:#12273c;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:10px;
+ padding:9px 12px;
+}
+.progress{
+ width:100%;
+ height:4px;
+ background:#172b40;
+ border-radius:10px;
+ margin-top:9px;
+ overflow:hidden;
+}
+.progress div{
+ height:100%;
+ width:0;
+ background:var(--cyan);
+}
+.empty{
+ text-align:center;
+ color:var(--muted);
+ padding:20px;
+}
+hr{border:0;border-top:1px solid var(--border);margin:15px 0}
+.hidden{display:none!important}
+footer{text-align:center;color:#526b85;font-size:10px;padding:25px}
+@media(min-width:600px){
+ .nav{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">LIRICAL <span>TRAINING</span></div>
+ <div class="subtitle">FREESTYLE TRAINING SYSTEM</div>
+</header>
+
+<div class="container">
+
+<div class="nav" id="nav"></div>
+
+<main id="app"></main>
+
+<footer>LIRICAL TRAINING · ENTRENA TU MENTE · DOMINA EL MICRO</footer>
+</div>
+
+<!-- REPRODUCTOR GLOBAL -->
+<div class="player-dock">
+ <div class="dock-inner">
+  <div class="dock-top">
+   <div class="dock-name">
+    <div id="dockName">Ningún beat seleccionado</div>
+    <small id="dockStatus">Lirical Training</small>
+   </div>
+   <div class="dock-controls">
+    <button onclick="prevBeat()">⏮</button>
+    <button onclick="togglePlay()" id="dockPlay">▶</button>
+    <button onclick="nextBeat()">⏭</button>
+   </div>
+  </div>
+  <div class="progress"><div id="progressBar"></div></div>
+ </div>
+</div>
+
+<audio id="audio" preload="metadata"></audio>
+
+<!-- MODAL BEATS -->
+<div class="modal" id="beatModal">
+ <div class="modal-content">
+  <button class="close" onclick="closeBeatModal()">✕</button>
+  <h2>🎵 Biblioteca de beats</h2>
+  <p class="small" id="modalSection">Selecciona un beat para este entrenamiento.</p>
+
+  <button class="primary" onclick="document.getElementById('beatUpload').click()">
+   ＋ Cargar beats desde mi celular
+  </button>
+  <input id="beatUpload" type="file" accept="audio/*" multiple hidden>
+
+  <div class="row" style="margin-top:10px">
+   <button class="secondary" onclick="selectNoBeat()">Sin beat</button>
+   <button class="secondary" onclick="showLibrary()">Administrar biblioteca</button>
+  </div>
+
+  <div id="beatModalList"></div>
+ </div>
+</div>
+
+<script>
+/* =====================================================
+   LIRICAL TRAINING
+===================================================== */
+
+const sections=[
+ {id:"home",name:"🏠 Inicio"},
+ {id:"words",name:"🎲 Palabras"},
+ {id:"rhymes",name:"🔤 Rimas"},
+ {id:"endings",name:"🔁 Terminaciones"},
+ {id:"mental",name:"🧠 Mental"},
+ {id:"battle",name:"⚔️ Batallas"},
+ {id:"challenges",name:"🔥 Retos"},
+ {id:"timer",name:"⏱️ Cronómetro"},
+ {id:"beats",name:"🎵 Beats"},
+ {id:"stats",name:"📊 Estadísticas"}
+];
+
+let currentSection="home";
+let currentModalSection="home";
+let selectedBeats={};
+let beatList=[];
+let currentBeatId=null;
+let isPlaying=false;
+let timerInterval=null;
+let timerSeconds=60;
+let timerRunning=false;
+let wordsGenerated=0;
+let rhymesSearched=0;
+let challengesCompleted=0;
+let sessions=0;
+let history=[];
+let battlePrompt="";
+let battleSeconds=60;
+let mentalAnswer="";
+let mentalQuestion="";
+let mentalType="";
+let ending="";
+let rhymeWord="";
+let selectedEnding="";
+let currentChallenge="";
+let libraryMode=false;
+
+const app=document.getElementById("app");
+const nav=document.getElementById("nav");
+const audio=document.getElementById("audio");
+
+/* =====================================================
+   DATABASE: BEATS
+===================================================== */
+
+let db=null;
+
+function openDB(){
+ return new Promise((resolve)=>{
+  if(!window.indexedDB){resolve(null);return;}
+  let request=indexedDB.open("LiricalTrainingDB",1);
+
+  request.onupgradeneeded=e=>{
+   const d=e.target.result;
+   if(!d.objectStoreNames.contains("beats")){
+    d.createObjectStore("beats",{keyPath:"id"});
+   }
+  };
+
+  request.onsuccess=e=>{
+   db=e.target.result;
+   resolve(db);
+  };
+
+  request.onerror=()=>resolve(null);
+ });
+}
+
+function dbSaveBeat(beat){
+ return new Promise(resolve=>{
+  if(!db){resolve(false);return;}
+  try{
+   const tx=db.transaction("beats","readwrite");
+   tx.objectStore("beats").put(beat);
+   tx.oncomplete=()=>resolve(true);
+   tx.onerror=()=>resolve(false);
+  }catch(e){resolve(false);}
+ });
+}
+
+function dbGetBeats(){
+ return new Promise(resolve=>{
+  if(!db){resolve([]);return;}
+  try{
+   const tx=db.transaction("beats","readonly");
+   const req=tx.objectStore("beats").getAll();
+   req.onsuccess=()=>resolve(req.result||[]);
+   req.onerror=()=>resolve([]);
+  }catch(e){resolve([]);}
+ });
+}
+
+function dbDeleteBeat(id){
+ return new Promise(resolve=>{
+  if(!db){resolve(false);return;}
+  try{
+   const tx=db.transaction("beats","readwrite");
+   tx.objectStore("beats").delete(id);
+   tx.oncomplete=()=>resolve(true);
+   tx.onerror=()=>resolve(false);
+  }catch(e){resolve(false);}
+ });
+}
+
+async function loadBeats(){
+ beatList=await dbGetBeats();
+ render();
+}
+
+/* =====================================================
+   STORAGE
+===================================================== */
+
+function saveSettings(){
+ try{
+  localStorage.setItem("lt_settings",JSON.stringify({
+   selectedBeats,
+   currentBeatId,
+   wordsGenerated,
+   rhymesSearched,
+   challengesCompleted,
+   sessions,
+   history
+  }));
+ }catch(e){}
+}
+
+function loadSettings(){
+ try{
+  let d=JSON.parse(localStorage.getItem("lt_settings")||"{}");
+  selectedBeats=d.selectedBeats||{};
+  currentBeatId=d.currentBeatId||null;
+  wordsGenerated=d.wordsGenerated||0;
+  rhymesSearched=d.rhymesSearched||0;
+  challengesCompleted=d.challengesCompleted||0;
+  sessions=d.sessions||0;
+  history=d.history||[];
+ }catch(e){}
+}
+
+/* =====================================================
+   NAVIGATION
+===================================================== */
+
+function buildNav(){
+ nav.innerHTML="";
+ sections.forEach(s=>{
+  const b=document.createElement("button");
+  b.textContent=s.name;
+  b.className=currentSection===s.id?"active":"";
+  b.onclick=()=>go(s.id);
+  nav.appendChild(b);
+ });
+}
+
+function go(id){
+ currentSection=id;
+ sessions++;
+ saveSettings();
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function render(){
+ buildNav();
+ switch(currentSection){
+  case"home":renderHome();break;
+  case"words":renderWords();break;
+  case"rhymes":renderRhymes();break;
+  case"endings":renderEndings();break;
+  case"mental":renderMental();break;
+  case"battle":renderBattle();break;
+  case"challenges":renderChallenges();break;
+  case"timer":renderTimer();break;
+  case"beats":renderBeats();break;
+  case"stats":renderStats();break;
+  default:renderHome();
+ }
+ updateDock();
+}
+
+/* =====================================================
+   COMMON SECTION BEAT SELECTOR
+===================================================== */
+
+function beatSelector(section){
+ const beatId=selectedBeats[section];
+ const beat=beatList.find(b=>b.id===beatId);
+
+ let name=beat?beat.name:"Sin beat seleccionado";
+
+ return `
+ <div class="beat-box">
+  <div class="section-title">🎵 INSTRUMENTAL DE ESTE ENTRENAMIENTO</div>
+  <div class="beat-title">${escapeHTML(name)}</div>
+  <button class="beat-choose" onclick="openBeatModal('${section}')">
+   🎵 ${beat?"Cambiar beat":"Elegir beat"}
+  </button>
+  ${beat?`
+  <div class="beat-controls">
+   <button class="secondary" onclick="playSectionBeat('${section}')">▶ Reproducir</button>
+   <button class="secondary" onclick="pauseAudio()">⏸</button>
+   <button class="secondary" onclick="stopAudio()">⏹</button>
+  </div>`:""}
+ </div>`;
+}
+
+function openBeatModal(section){
+ currentModalSection=section;
+ libraryMode=false;
+ document.getElementById("modalSection").textContent=
+  "Selecciona un beat para: "+getSectionName(section);
+ document.getElementById("beatModal").classList.add("open");
+ renderBeatModalList();
+}
+
+function closeBeatModal(){
+ document.getElementById("beatModal").classList.remove("open");
+}
+
+function getSectionName(id){
+ let s=sections.find(x=>x.id===id);
+ return s?s.name:id;
+}
+
+function renderBeatModalList(){
+ const list=document.getElementById("beatModalList");
+
+ if(beatList.length===0){
+  list.innerHTML='<div class="empty">Todavía no has cargado instrumentales.<br>Usa el botón de arriba para añadir beats.</div>';
+  return;
+ }
+
+ list.innerHTML=beatList.map(b=>`
+  <div class="beat-item">
+   <div class="info">
+    <div class="beat-title">${escapeHTML(b.name)}</div>
+    <div class="beat-sub">${formatSize(b.size||0)}</div>
+   </div>
+   <button class="secondary" onclick="previewBeat('${b.id}')">▶</button>
+   <button class="primary" onclick="chooseBeat('${b.id}')">Elegir</button>
+  </div>
+ `).join("");
+}
+
+function chooseBeat(id){
+ selectedBeats[currentModalSection]=id;
+ saveSettings();
+ closeBeatModal();
+ playSectionBeat(currentModalSection);
+ render();
+ toast("Beat asignado a "+getSectionName(currentModalSection));
+}
+
+function selectNoBeat(){
+ selectedBeats[currentModalSection]=null;
+ saveSettings();
+ closeBeatModal();
+ render();
+ toast("Sección sin beat");
+}
+
+function playSectionBeat(section){
+ let id=selectedBeats[section];
+ if(!id){toast("Primero selecciona un beat");return;}
+ playBeatById(id);
+}
+
+function previewBeat(id){
+ playBeatById(id);
+}
+
+/* =====================================================
+   AUDIO PLAYER
+===================================================== */
+
+function playBeatById(id){
+ const beat=beatList.find(b=>b.id===id);
+ if(!beat)return;
+
+ currentBeatId=id;
+
+ if(audio.src)audio.pause();
+
+ try{
+  audio.src=URL.createObjectURL(beat.file);
+  audio.currentTime=0;
+  audio.play().then(()=>{
+   isPlaying=true;
+   updateDock();
+  }).catch(()=>{
+   toast("Presiona reproducir para iniciar el beat");
+   isPlaying=false;
+   updateDock();
+  });
+ }catch(e){
+  toast("No se pudo reproducir este audio");
+ }
+ updateDock();
+}
+
+function togglePlay(){
+ if(!currentBeatId){
+  toast("Primero elige un beat");
+  openBeatModal(currentSection);
+  return;
+ }
+
+ if(audio.paused){
+  audio.play().then(()=>{
+   isPlaying=true;
+   updateDock();
+  }).catch(()=>toast("No se pudo reproducir"));
+ }else{
+  pauseAudio();
+ }
+}
+
+function pauseAudio(){
+ audio.pause();
+ isPlaying=false;
+ updateDock();
+}
+
+function stopAudio(){
+ audio.pause();
+ audio.currentTime=0;
+ isPlaying=false;
+ updateDock();
+}
+
+function nextBeat(){
+ if(beatList.length===0)return;
+ let i=beatList.findIndex(b=>b.id===currentBeatId);
+ let next=beatList[(i+1)%beatList.length];
+ playBeatById(next.id);
+}
+
+function prevBeat(){
+ if(beatList.length===0)return;
+ let i=beatList.findIndex(b=>b.id===currentBeatId);
+ let prev=beatList[(i-1+beatList.length)%beatList.length];
+ playBeatById(prev.id);
+}
+
+function updateDock(){
+ const beat=beatList.find(b=>b.id===currentBeatId);
+ document.getElementById("dockName").textContent=
+  beat?beat.name:"Ningún beat seleccionado";
+ document.getElementById("dockStatus").textContent=
+  isPlaying?"▶ Reproduciendo":"Lirical Training";
+ document.getElementById("dockPlay").textContent=
+  audio.paused?"▶":"⏸";
+}
+
+audio.addEventListener("timeupdate",()=>{
+ if(!audio.duration)return;
+ document.getElementById("progressBar").style.width=
+  (audio.currentTime/audio.duration*100)+"%";
+});
+
+audio.addEventListener("ended",()=>{
+ isPlaying=false;
+ updateDock();
+});
+
+audio.addEventListener("play",()=>{
+ isPlaying=true;
+ updateDock();
+});
+
+audio.addEventListener("pause",()=>{
+ isPlaying=false;
+ updateDock();
+});
+
+/* =====================================================
+   BEAT UPLOAD
+===================================================== */
+
+document.getElementById("beatUpload").addEventListener("change",async function(){
+ const files=Array.from(this.files||[]);
+ if(!files.length)return;
+
+ let added=0;
+
+ for(const file of files){
+  if(!file.type.startsWith("audio/") &&
+     !/\.(mp3|wav|ogg|m4a|aac|flac|wma)$/i.test(file.name)){
+   continue;
+  }
+
+  const beat={
+   id:"beat_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+   name:file.name,
+   size:file.size,
+   file:file,
+   added:Date.now()
+  };
+
+  await dbSaveBeat(beat);
+  added++;
+ }
+
+ this.value="";
+ await loadBeats();
+ renderBeatModalList();
+ toast(added+" beat(s) agregado(s)");
+});
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function renderHome(){
+ app.innerHTML=`
+ <div class="card">
+  <div class="section-title">SISTEMA DE ENTRENAMIENTO</div>
+  <h2>Bienvenido a Lirical Training 🎤</h2>
+  <p>Entrena tu mente, tus respuestas, tus rimas y tu flow.</p>
+
+  <div class="grid3">
+   <div class="stat"><b>${wordsGenerated}</b><span>Palabras</span></div>
+   <div class="stat"><b>${rhymesSearched}</b><span>Rimas</span></div>
+   <div class="stat"><b>${challengesCompleted}</b><span>Retos</span></div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>⚡ Entrenamiento rápido</h3>
+  <div class="grid2">
+   <button class="primary" onclick="go('words')">🎲 Palabras</button>
+   <button class="primary" onclick="go('rhymes')">🔤 Rimas</button>
+   <button class="primary" onclick="go('battle')">⚔️ Batallas</button>
+   <button class="primary" onclick="go('mental')">🧠 Agilidad mental</button>
+   <button class="secondary" onclick="go('endings')">🔁 Terminaciones</button>
+   <button class="secondary" onclick="go('challenges')">🔥 Retos</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>🎵 Tus beats</h3>
+  <p>Instrumentales disponibles: <b>${beatList.length}</b></p>
+  <button class="primary" onclick="go('beats')">Abrir biblioteca</button>
+ </div>
+
+ ${beatSelector("home")}
+ `;
+}
+
+/* =====================================================
+   RANDOM WORDS
+===================================================== */
+
+const wordBank=[
+"calle","memoria","destino","respeto","batalla","victoria","derrota",
+"talento","silencio","ruido","miedo","valor","futuro","pasado","presente",
+"familia","sueño","meta","camino","vida","muerte","tiempo","momento",
+"universo","planeta","luna","sol","estrella","galaxia","espacio",
+"rival","microfono","escenario","publico","juez","rima","flow","ritmo",
+"poesia","palabra","frase","idea","mente","cerebro","corazon","alma",
+"fuego","hielo","agua","viento","tormenta","lluvia","nube","mar",
+"arena","montaña","desierto","bosque","animal","leon","tigre","lobo",
+"serpiente","aguila","halcon","tiburón","dragon","fantasma","robot",
+"maquina","tecnologia","futuro","historia","leyenda","mito","misterio",
+"secreto","verdad","mentira","justicia","injusticia","poder","control",
+"libertad","cadena","prision","puerta","ventana","pared","techo",
+"escalera","ciudad","barrio","pueblo","pais","frontera","mapa",
+"viaje","avion","tren","carretera","automovil","motor","gasolina",
+"dinero","riqueza","pobreza","trabajo","negocio","mercado","banco",
+"oro","plata","diamante","joya","corona","reloj","anillo",
+"cuchillo","escudo","armadura","guerrero","soldado","rey","reina",
+"principe","imperio","revolucion","guerra","paz","enemigo","aliado",
+"amistad","traicion","lealtad","honor","orgullo","ego","humildad",
+"disciplina","constancia","esfuerzo","sacrificio","paciencia",
+"ansiedad","calma","nervios","confianza","duda","certeza",
+"creatividad","imaginacion","inspiracion","motivacion","energia",
+"debilidad","fortaleza","superacion","obstaculo","problema",
+"solucion","respuesta","pregunta","desafio","reto","competencia",
+"campeon","trofeo","medalla","premio","podio","final","semifinal",
+"octavos","cuartos","replica","freestyle","hiphop","rap","beat",
+"bombo","caja","bajo","melodia","instrumental","sonido","voz",
+"rima","metrica","multis","punchline","remate","ataque","defensa",
+"improvisacion","improviso","concierto","album","cancion","artista",
+"musica","escucha","audiencia","grabacion","estudio","micro",
+"camara","video","imagen","fotografia","pantalla","internet",
+"redes","viral","fama","reconocimiento","anonimo","identidad",
+"nombre","apodo","aka","firma","estilo","personalidad","caracter",
+"filosofia","pensamiento","razon","logica","emocion","sentimiento",
+"alegria","tristeza","rabia","envidia","celos","amor","odio",
+"esperanza","nostalgia","recuerdo","olvido","perdon","culpa",
+"perdida","ganancia","cambio","transformacion","evolucion",
+"principio","final","inicio","ciclo","oportunidad","suerte",
+"azar","casualidad","coincidencia","probabilidad","estadistica",
+"matematica","ciencia","fisica","quimica","biologia","historia",
+"geografia","escuela","maestro","alumno","examen","libro",
+"cuaderno","lapiz","pluma","tarea","clase","conocimiento",
+"aprendizaje","error","acierto","experiencia","sabiduria",
+"paradoja","contradiccion","ironia","sarcasmo","metafora",
+"comparacion","analogía","concepto","contexto","argumento",
+"evidencia","prueba","teoria","hipotesis","conclusion",
+"perspectiva","enfoque","vision","panorama","horizonte",
+"altura","profundidad","distancia","dimension","nivel",
+"escalon","techo","limite","frontera","barrera","obstaculo",
+"puente","laberinto","camino","ruta","direccion","norte",
+"sur","este","oeste","brujula","coordenada","territorio",
+"mapa","plan","estrategia","tactica","movimiento","jugada",
+"ajedrez","tablero","peon","torre","caballo","alfil",
+"jaque","mate","partida","rivalidad","duelo","enfrentamiento",
+"choque","impacto","explosion","colision","fractura","ruptura",
+"cicatriz","herida","marca","huella","rastro","señal",
+"mensaje","codigo","clave","contraseña","enigma","acertijo",
+"puzzle","rompecabezas","pieza","fragmento","estructura",
+"construccion","arquitectura","edificio","torre","monumento",
+"museo","arte","pintura","escultura","dibujo","grafiti",
+"color","sombra","luz","brillo","reflejo","espejo",
+"cristal","vidrio","metal","hierro","acero","carbon",
+"fuego","ceniza","humo","llama","chispa","combustion",
+"temperatura","calor","frio","presion","velocidad","aceleracion",
+"gravedad","fuerza","masa","peso","equilibrio","movimiento",
+"vibracion","frecuencia","onda","resonancia","eco","reverberacion"
+];
+
+function randomWord(){
+ return wordBank[Math.floor(Math.random()*wordBank.length)];
+}
+
+function renderWords(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>🎲 Palabras aleatorias</h2>
+  <p>Improvisa usando la palabra que aparece. Puedes generar varias.</p>
+  ${beatSelector("words")}
+  <div class="bigword" id="randomWord">Presiona generar</div>
+  <div class="grid2">
+   <button class="primary" onclick="generateWord()">🎲 Nueva palabra</button>
+   <button class="secondary" onclick="generateFive()">🔥 5 palabras</button>
+  </div>
+  <div id="wordList"></div>
+ </div>
+ `;
+}
+
+function generateWord(){
+ const w=randomWord();
+ document.getElementById("randomWord").textContent=w;
+ wordsGenerated++;
+ saveSettings();
+}
+
+function generateFive(){
+ let words=[];
+ for(let i=0;i<5;i++)words.push(randomWord());
+ document.getElementById("randomWord").textContent=words.join(" · ");
+ wordsGenerated+=5;
+ saveSettings();
+}
+
+/* =====================================================
+   RHYME SEARCH
+===================================================== */
+
+const rhymeDictionary=[...new Set(wordBank)];
+
+function normalizeWord(w){
+ return w.toLowerCase()
+  .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+  .replace(/[^a-zñ]/g,"");
+}
+
+function endingOf(w,n){
+ const s=normalizeWord(w);
+ return s.slice(-n);
+}
+
+function getRhymes(word){
+ const clean=normalizeWord(word);
+ if(clean.length<2)return [];
+
+ const last3=clean.slice(-3);
+ const last2=clean.slice(-2);
+
+ let exact3=rhymeDictionary.filter(w=>
+  normalizeWord(w)!==clean &&
+  normalizeWord(w).endsWith(last3)
+ );
+
+ let exact2=rhymeDictionary.filter(w=>
+  normalizeWord(w)!==clean &&
+  normalizeWord(w).endsWith(last2)
+ );
+
+ let result=[...new Set([...exact3,...exact2])];
+
+ if(result.length<8){
+  const vowels=s=>s.replace(/[^aeiou]/g,"");
+  const pattern=vowels(clean).slice(-2);
+
+  const approximate=rhymeDictionary.filter(w=>{
+   let x=normalizeWord(w);
+   return x!==clean && vowels(x).slice(-2)===pattern;
+  });
+
+  result=[...new Set([...result,...approximate])];
+ }
+
+ return result.sort((a,b)=>a.length-b.length);
+}
+
+function renderRhymes(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>🔤 Buscador de rimas</h2>
+  <p>Encuentra consonantes, asonantes y palabras aproximadas.</p>
+  ${beatSelector("rhymes")}
+  <label>Escribe una palabra</label>
+  <input id="rhymeInput" placeholder="Ej. destino, batalla, corazón..."
+   onkeydown="if(event.key==='Enter')searchRhymes()">
+  <button class="primary" onclick="searchRhymes()">🔎 Buscar rimas</button>
+  <div id="rhymeResults"></div>
+ </div>
+ `;
+}
+
+function searchRhymes(){
+ const input=document.getElementById("rhymeInput");
+ if(!input)return;
+ rhymeWord=input.value.trim();
+ if(!rhymeWord){
+  toast("Escribe una palabra");
+  return;
+ }
+ rhymesSearched++;
+ saveSettings();
+
+ const result=getRhymes(rhymeWord);
+
+ document.getElementById("rhymeResults").innerHTML=`
+ <div class="result">
+  <h3>Rimas para: ${escapeHTML(rhymeWord)}</h3>
+  ${result.length?
+   result.map(w=>`<span class="tag">${escapeHTML(w)}</span>`).join("")
+   :'<p>No encontré coincidencias en mi banco de palabras. Prueba otra palabra.</p>'}
+  <hr>
+  <button class="secondary" onclick="rhymeChallenge()">🔥 Reto con esta palabra</button>
+ </div>`;
+}
+
+function rhymeChallenge(){
+ if(!rhymeWord)return;
+ currentChallenge="Improvisa 60 segundos usando rimas con: "+rhymeWord;
+ go("challenges");
+}
+
+/* =====================================================
+   ENDINGS
+===================================================== */
+
+function renderEndings(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>🔁 Terminaciones</h2>
+  <p>Entrena con terminaciones, consonantes y multis.</p>
+  ${beatSelector("endings")}
+  <label>Busca una terminación</label>
+  <input id="endingInput" maxlength="8" placeholder="Ej. -ente, -ado, -ción">
+  <button class="primary" onclick="searchEnding()">Buscar palabras</button>
+
+  <div class="grid2" style="margin-top:10px">
+   <button class="secondary" onclick="randomEnding()">🎲 Terminación aleatoria</button>
+   <button class="secondary" onclick="randomMulti()">🔥 Multisilábica</button>
+  </div>
+  <div id="endingResult"></div>
+ </div>
+ `;
+}
+
+function searchEnding(){
+ const val=document.getElementById("endingInput").value.trim();
+ if(!val){toast("Escribe una terminación");return;}
+ showEnding(val);
+}
+
+function showEnding(val){
+ selectedEnding=normalizeWord(val);
+ const results=rhymeDictionary.filter(w=>normalizeWord(w).endsWith(selectedEnding));
+ document.getElementById("endingResult").innerHTML=`
+ <div class="result">
+  <h3>Terminación: -${escapeHTML(val)}</h3>
+  ${results.length?results.map(w=>`<span class="tag">${escapeHTML(w)}</span>`).join(""):"<p>No encontré palabras de esta terminación en el banco.</p>"}
+  <hr>
+  <button class="primary" onclick="endingChallenge()">🎤 Improvisar</button>
+ </div>`;
+}
+
+const endingsList=[
+"ado","ada","ente","ción","mente","ario","ero","ista","anza","encia",
+"ismo","able","ible","ura","eza","ón","or","al","ía","eo","ado",
+"illa","illo","osa","oso","ante","encia","encia","ario","encia"
+];
+
+function randomEnding(){
+ let e=endingsList[Math.floor(Math.random()*endingsList.length)];
+ document.getElementById("endingInput").value=e;
+ showEnding(e);
+}
+
+function randomMulti(){
+ const options=["mente","ación","encia","imiento","abilidad","osamente","ionario","amente","ística","atorio"];
+ let e=options[Math.floor(Math.random()*options.length)];
+ document.getElementById("endingInput").value=e;
+ showEnding(e);
+ toast("Terminación multisilábica");
+}
+
+function endingChallenge(){
+ currentChallenge="Improvisa usando la terminación: "+selectedEnding;
+ go("challenges");
+}
+
+/* =====================================================
+   MENTAL AGILITY
+===================================================== */
+
+function renderMental(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>🧠 Agilidad mental</h2>
+  <p>Ejercicios para entrenar asociaciones rápidas y creatividad.</p>
+  ${beatSelector("mental")}
+  <button class="primary" onclick="newMental()">⚡ Nuevo ejercicio</button>
+  <div id="mentalResult"></div>
+ </div>
+ `;
+}
+
+const mentalTypes=[
+ {name:"Asociación",fn:()=>`Relaciona "${randomWord()}" con "${randomWord()}" en 5 segundos.`},
+ {name:"Contraste",fn:()=>`Encuentra una comparación entre "${randomWord()}" y "${randomWord()}".`},
+ {name:"Historia",fn:()=>`Crea una historia improvisada con: ${randomWord()}, ${randomWord()} y ${randomWord()}.`},
+ {name:"Definición",fn:()=>`Define "${randomWord()}" de una forma que nadie esperaría.`},
+ {name:"Conexión",fn:()=>`Conecta "${randomWord()}" con "${randomWord()}" usando una sola barra.`},
+ {name:"Cambio",fn:()=>`Transforma el significado de "${randomWord()}" con un doble sentido.`},
+ {name:"Ataque",fn:()=>`Construye un ataque ingenioso relacionado con "${randomWord()}".`},
+ {name:"Respuesta",fn:()=>`Responde improvisando a: "No tienes talento ni futuro".`},
+ {name:"Metáfora",fn:()=>`Crea una metáfora utilizando "${randomWord()}".`},
+ {name:"Objeto",fn:()=>`Convierte "${randomWord()}" en una comparación para atacar.`}
+];
+
+function newMental(){
+ const t=mentalTypes[Math.floor(Math.random()*mentalTypes.length)];
+ mentalQuestion=t.fn();
+
+ document.getElementById("mentalResult").innerHTML=`
+ <div class="challenge">${escapeHTML(mentalQuestion)}</div>
+ <div class="timer" id="mentalTimer">5</div>
+ <button class="primary" onclick="mentalCountdown()">⏳ Empezar</button>
+ <button class="secondary" onclick="mentalShowAnswer()">Mostrar idea</button>
+ <div id="mentalIdea"></div>
+ `;
+}
+
+let mentalInterval=null;
+
+function mentalCountdown(){
+ clearInterval(mentalInterval);
+ let n=5;
+ const el=document.getElementById("mentalTimer");
+ if(!el)return;
+ el.textContent=n;
+
+ mentalInterval=setInterval(()=>{
+  n--;
+  if(!el.isConnected){clearInterval(mentalInterval);return;}
+  el.textContent=n;
+  if(n<=0){
+   clearInterval(mentalInterval);
+   el.textContent="¡YA!";
+   toast("Improvisa ahora");
+  }
+ },1000);
+}
+
+function mentalShowAnswer(){
+ document.getElementById("mentalIdea").innerHTML=
+ `<div class="result">Tu objetivo: conecta ideas sin detener el flow. No busques la respuesta perfecta; busca una asociación original.</div>`;
+}
+
+/* =====================================================
+   BATTLES
+===================================================== */
+
+const battleTopics=[
+"El talento contra la disciplina",
+"El futuro contra el pasado",
+"El ego contra la humildad",
+"La calle contra la escuela",
+"La fama contra el anonimato",
+"La experiencia contra la juventud",
+"La verdad contra la mentira",
+"El miedo contra la confianza",
+"La creatividad contra la lógica",
+"La improvisación contra lo escrito",
+"La tecnología contra la humanidad",
+"El éxito contra el fracaso",
+"La constancia contra la suerte",
+"El respeto contra la arrogancia",
+"La libertad contra el control",
+"El campeón contra el aspirante"
+];
+
+const battleSituations=[
+"Tu rival presume de ser superior, pero no demuestra nada.",
+"Tu rival dice que tus rimas son predecibles.",
+"Tu rival afirma que no tienes experiencia.",
+"Tu rival dice que tu estilo no tiene personalidad.",
+"Tu rival presume de ganar todas sus batallas.",
+"Tu rival te acusa de copiar estilos.",
+"Tu rival dice que te falta seguridad.",
+"Tu rival afirma que tu flow no conecta con el público.",
+"Tu rival dice que solamente tienes palabras bonitas.",
+"Tu rival intenta hacerte perder la concentración.",
+"Tu rival presume de tener más seguidores.",
+"Tu rival dice que no mereces estar en la final."
+];
+
+function renderBattle(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>⚔️ Entrenamiento de batalla</h2>
+  <p>Practica ataques, respuestas, temáticas y situaciones.</p>
+  ${beatSelector("battle")}
+  <div class="grid2">
+   <button class="primary" onclick="battleTopic()">🎭 Tema</button>
+   <button class="primary" onclick="battleSituation()">💥 Situación</button>
+   <button class="secondary" onclick="battleRebuttal()">🛡️ Respuesta</button>
+   <button class="secondary" onclick="battleAttack()">🎯 Ataque</button>
+  </div>
+  <div id="battleResult"></div>
+ </div>
+ `;
+}
+
+function battleTopic(){
+ battlePrompt=battleTopics[Math.floor(Math.random()*battleTopics.length)];
+ showBattlePrompt("Tema",battlePrompt);
+}
+
+function battleSituation(){
+ battlePrompt=battleSituations[Math.floor(Math.random()*battleSituations.length)];
+ showBattlePrompt("Situación",battlePrompt);
+}
+
+function battleRebuttal(){
+ battlePrompt="Tu rival acaba de decir: "+battleSituations[Math.floor(Math.random()*battleSituations.length)];
+ showBattlePrompt("Respuesta",battlePrompt);
+}
+
+function battleAttack(){
+ battlePrompt="Construye 4 barras atacando el concepto: "+randomWord();
+ showBattlePrompt("Ataque",battlePrompt);
+}
+
+function showBattlePrompt(type,prompt){
+ document.getElementById("battleResult").innerHTML=`
+ <div class="result">
+  <div class="tag">${type}</div>
+  <div class="challenge">${escapeHTML(prompt)}</div>
+  <div class="timer" id="battleTimer">${battleSeconds}</div>
+  <div class="grid2">
+   <button class="primary" onclick="startBattleTimer()">▶ Comenzar</button>
+   <button class="secondary" onclick="resetBattleTimer()">↻ Reiniciar</button>
+  </div>
+ </div>`;
+}
+
+function startBattleTimer(){
+ resetBattleTimer();
+ timerSeconds=battleSeconds;
+ timerRunning=true;
+ let el=document.getElementById("battleTimer");
+ timerInterval=setInterval(()=>{
+  timerSeconds--;
+  if(!el||!el.isConnected){clearInterval(timerInterval);return;}
+  el.textContent=timerSeconds;
+  if(timerSeconds<=0){
+   clearInterval(timerInterval);
+   timerRunning=false;
+   toast("¡Tiempo! Cambia de ejercicio.");
+  }
+ },1000);
+}
+
+function resetBattleTimer(){
+ clearInterval(timerInterval);
+ timerRunning=false;
+ timerSeconds=battleSeconds;
+ const el=document.getElementById("battleTimer");
+ if(el)el.textContent=battleSeconds;
+}
+
+/* =====================================================
+   CHALLENGES
+===================================================== */
+
+const challengeBank=[
+"Improvisa sin utilizar la palabra 'yo'.",
+"Usa tres palabras aleatorias en una sola barra.",
+"Improvisa cambiando de flow cada cuatro barras.",
+"Construye una historia que tenga principio, desarrollo y final.",
+"Usa una metáfora y un doble sentido.",
+"Improvisa durante 30 segundos sin detenerte.",
+"Conecta dos conceptos que no tengan relación.",
+"Construye una respuesta imaginaria a un ataque.",
+"Usa una comparación inesperada.",
+"Improvisa hablando de tu mayor meta.",
+"Construye cuatro barras con una multisílaba.",
+"Usa una palabra cotidiana para crear un punchline.",
+"Empieza cada barra con una palabra diferente.",
+"Improvisa como si estuvieras narrando una película.",
+"Defiende una opinión con argumentos y rimas.",
+"Improvisa sobre algo que esté frente a ti.",
+"Cuenta una historia usando solamente imágenes mentales.",
+"Construye una barra que tenga dos interpretaciones.",
+"Usa una palabra difícil sin perder naturalidad.",
+"Improvisa como si estuvieras en la última ronda de una final."
+];
+
+function renderChallenges(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>🔥 Retos de freestyle</h2>
+  <p>Ejercicios para salir de tu zona de confort.</p>
+  ${beatSelector("challenges")}
+  <button class="primary" onclick="newChallenge()">🎲 Nuevo reto</button>
+  <div id="challengeResult"></div>
+ </div>
+ `;
+}
+
+function newChallenge(){
+ currentChallenge=challengeBank[Math.floor(Math.random()*challengeBank.length)];
+
+ document.getElementById("challengeResult").innerHTML=`
+ <div class="challenge">${escapeHTML(currentChallenge)}</div>
+ <div class="timer" id="challengeTimer">60</div>
+ <div class="grid2">
+  <button class="primary" onclick="startChallengeTimer()">▶ Comenzar reto</button>
+  <button class="secondary" onclick="completeChallenge()">✓ Terminé</button>
+ </div>
+ `;
+}
+
+let challengeInterval=null;
+let challengeTime=60;
+
+function startChallengeTimer(){
+ clearInterval(challengeInterval);
+ challengeTime=60;
+ const el=document.getElementById("challengeTimer");
+ if(!el)return;
+ el.textContent=challengeTime;
+
+ challengeInterval=setInterval(()=>{
+  challengeTime--;
+  if(!el.isConnected){clearInterval(challengeInterval);return;}
+  el.textContent=challengeTime;
+  if(challengeTime<=0){
+   clearInterval(challengeInterval);
+   toast("Reto terminado");
+  }
+ },1000);
+}
+
+function completeChallenge(){
+ clearInterval(challengeInterval);
+ challengesCompleted++;
+ history.unshift({
+  date:new Date().toLocaleString(),
+  exercise:currentChallenge
+ });
+ history=history.slice(0,30);
+ saveSettings();
+ toast("Reto completado 🔥");
+ render();
+}
+
+/* =====================================================
+   GENERAL TIMER
+===================================================== */
+
+function renderTimer(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>⏱️ Cronómetro de entrenamiento</h2>
+  <p>Entrena por tiempo, controla tus sesiones.</p>
+  ${beatSelector("timer")}
+  <div class="timer" id="mainTimer">01:00</div>
+  <div class="row">
+   <button class="secondary" onclick="setTimer(30)">30s</button>
+   <button class="secondary" onclick="setTimer(60)">60s</button>
+   <button class="secondary" onclick="setTimer(90)">90s</button>
+   <button class="secondary" onclick="setTimer(120)">120s</button>
+  </div>
+  <div class="grid2" style="margin-top:10px">
+   <button class="primary" onclick="startTimer()">▶ Iniciar</button>
+   <button class="secondary" onclick="pauseTimer()">⏸ Pausar</button>
+   <button class="secondary" onclick="resetTimer()">↻ Reiniciar</button>
+   <button class="secondary" onclick="timerAdd(15)">＋15 segundos</button>
+  </div>
+ </div>
+ `;
+}
+
+function formatTime(n){
+ let m=Math.floor(n/60);
+ let s=n%60;
+ return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+function setTimer(n){
+ pauseTimer();
+ timerSeconds=n;
+ updateTimerDisplay();
+}
+
+function updateTimerDisplay(){
+ const el=document.getElementById("mainTimer");
+ if(el)el.textContent=formatTime(timerSeconds);
+}
+
+function startTimer(){
+ if(timerRunning)return;
+ timerRunning=true;
+ timerInterval=setInterval(()=>{
+  timerSeconds--;
+  updateTimerDisplay();
+  if(timerSeconds<=0){
+   pauseTimer();
+   toast("¡Tiempo terminado!");
+  }
+ },1000);
+}
+
+function pauseTimer(){
+ clearInterval(timerInterval);
+ timerRunning=false;
+}
+
+function resetTimer(){
+ pauseTimer();
+ timerSeconds=60;
+ updateTimerDisplay();
+}
+
+function timerAdd(n){
+ timerSeconds+=n;
+ updateTimerDisplay();
+}
+
+/* =====================================================
+   BEATS LIBRARY
+===================================================== */
+
+function renderBeats(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>🎵 Biblioteca de beats</h2>
+  <p>Administra tus instrumentales y elige beats para tus ejercicios.</p>
+  <button class="primary" onclick="document.getElementById('beatUpload').click()">
+   ＋ Añadir instrumentales
+  </button>
+  <hr>
+  <div class="section-title">TU BIBLIOTECA (${beatList.length})</div>
+  <div id="libraryList"></div>
+ </div>
+ `;
+ renderLibraryList();
+}
+
+function renderLibraryList(){
+ const el=document.getElementById("libraryList");
+ if(!el)return;
+
+ if(beatList.length===0){
+  el.innerHTML='<div class="empty">Tu biblioteca está vacía.<br>Agrega tus instrumentales desde tu celular.</div>';
+  return;
+ }
+
+ el.innerHTML=beatList.map(b=>{
+  const assigned=Object.entries(selectedBeats)
+   .filter(([s,id])=>id===b.id)
+   .map(([s])=>getSectionName(s));
+
+  return `
+  <div class="beat-item">
+   <div class="info">
+    <div class="beat-title">${escapeHTML(b.name)}</div>
+    <div class="beat-sub">${formatSize(b.size)}${assigned.length?" · "+assigned.join(", "):""}</div>
+   </div>
+   <button class="secondary" onclick="playBeatById('${b.id}')">▶</button>
+   <button class="danger" onclick="deleteBeat('${b.id}')">🗑</button>
+  </div>`;
+ }).join("");
+}
+
+async function deleteBeat(id){
+ if(!confirm("¿Eliminar este beat de tu biblioteca?"))return;
+ await dbDeleteBeat(id);
+ selectedBeats=Object.fromEntries(
+  Object.entries(selectedBeats).filter(([s,b])=>b!==id)
+ );
+ if(currentBeatId===id){
+  audio.pause();
+  audio.removeAttribute("src");
+  currentBeatId=null;
+  isPlaying=false;
+ }
+ saveSettings();
+ await loadBeats();
+ renderLibraryList();
+ renderBeatModalList();
+ toast("Beat eliminado");
+}
+
+function showLibrary(){
+ libraryMode=true;
+ renderBeatModalList();
+}
+
+/* =====================================================
+   STATS
+===================================================== */
+
+function renderStats(){
+ app.innerHTML=`
+ <div class="card">
+  <h2>📊 Estadísticas</h2>
+  <p>Tu progreso en Lirical Training.</p>
+  <div class="grid2">
+   <div class="stat"><b>${wordsGenerated}</b><span>Palabras generadas</span></div>
+   <div class="stat"><b>${rhymesSearched}</b><span>Búsquedas de rimas</span></div>
+   <div class="stat"><b>${challengesCompleted}</b><span>Retos completados</span></div>
+   <div class="stat"><b>${sessions}</b><span>Secciones abiertas</span></div>
+  </div>
+  <hr>
+  <h3>🏆 Historial de retos</h3>
+  <div id="historyList"></div>
+  <button class="danger" onclick="clearStats()">Borrar estadísticas</button>
+ </div>
+ `;
+ const h=document.getElementById("historyList");
+ h.innerHTML=history.length?
+  history.map(x=>`<div class="history-item"><b>${escapeHTML(x.date)}</b><br>${escapeHTML(x.exercise)}</div>`).join("")
+  :'<div class="empty">Todavía no tienes retos registrados.</div>';
+}
+
+function clearStats(){
+ if(!confirm("¿Borrar todas tus estadísticas?"))return;
+ wordsGenerated=0;
+ rhymesSearched=0;
+ challengesCompleted=0;
+ sessions=0;
+ history=[];
+ saveSettings();
+ render();
+}
+
+/* =====================================================
+   UTILITIES
+===================================================== */
+
+function formatSize(bytes){
+ if(!bytes)return"";
+ if(bytes<1024)return bytes+" B";
+ if(bytes<1024*1024)return(bytes/1024).toFixed(1)+" KB";
+ return(bytes/1024/1024).toFixed(1)+" MB";
+}
+
+function escapeHTML(s){
+ return String(s)
+ .replace(/&/g,"&amp;")
+ .replace(/</g,"&lt;")
+ .replace(/>/g,"&gt;")
+ .replace(/"/g,"&quot;")
+ .replace(/'/g,"&#039;");
+}
+
+function toast(msg){
+ const t=document.getElementById("toast");
+ if(!t){
+  const n=document.createElement("div");
+  n.id="toast";
+  document.body.appendChild(n);
+ }
+ const x=document.getElementById("toast");
+ x.textContent=msg;
+ x.style.display="block";
+ clearTimeout(window.toastTimeout);
+ window.toastTimeout=setTimeout(()=>x.style.display="none",2500);
+}
+
+function cleanupTimers(){
+ clearInterval(timerInterval);
+ clearInterval(challengeInterval);
+ clearInterval(mentalInterval);
+}
+
+/* =====================================================
+   INIT
+===================================================== */
+
+async function init(){
+ loadSettings();
+ await openDB();
+ await loadBeats();
+ buildNav();
+ render();
+ updateDock();
+}
+
+init();
+
+</script>
+
+<div id="toast"></div>
+
+</body>
+</html>
